@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padel PK — Play & Gear</title>
+  <meta name="description" content="Pakistan's premier startup padel court and pro shop. Book a court, grab a racket, and play.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Design Tokens (Light Theme) ───────────────────────── */
+    :root {
+      --bg:             #ffffff;
+      --bg-subtle:      #f4f6fb;
+      --surface:        #ffffff;
+      --surface-raised: #f1f3f8;
+      --border:         rgba(6,8,16,0.08);
+      --border-strong:  rgba(6,8,16,0.18);
+      
+      --text-1:         #060810;
+      --text-2:         #3a4f7a;
+      --text-3:         #7b93c8;
+      
+      --accent:         #1a6fff;
+      --accent-bright:  #4d8fff;
+      --accent-dim:     rgba(26,111,255,0.08);
+      --accent-score:   #ccff00;
+      --accent-score-hover: #e0ff4d;
+      
+      --font-display:   'Cabinet Grotesk', sans-serif;
+      --font-body:      'Outfit', sans-serif;
+      --ease-out:       cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring:    cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg); color: var(--text-1);
+      font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { border: none; background: none; cursor: pointer; font: inherit; color: inherit; }
+
+    /* ─── Nav ────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 2.5rem; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 900; font-size: 1.5rem;
+      letter-spacing: -0.03em; color: var(--text-1); font-style: italic;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-2); transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { display: flex; align-items: center; gap: 1rem; }
+    .mobile-menu-btn { display: none; }
+    .btn-ghost {
+      font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-2); transition: color 0.15s;
+    }
+    .btn-ghost:hover { color: var(--accent); }
+    
+    /* ─── Buttons ────────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent-score); color: #060810;
+      font-size: 0.875rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--accent-score);
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--accent-score-hover);
+      transform: translateY(-2px); box-shadow: 0 8px 24px rgba(204,255,0,0.4);
+    }
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent); color: #ffffff;
+      font-size: 0.875rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover {
+      background: var(--accent-bright); transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,111,255,0.3);
+    }
+    .btn-secondary:active { transform: scale(0.96); }
+
+    /* ─── Hero ───────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+      background: var(--bg-subtle); overflow: hidden; text-align: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 1;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+      opacity: 0; animation: fadeImg 1.5s var(--ease-out) forwards;
+    }
+    .hero-gradient-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(244, 246, 251, 0) 10%, var(--bg-subtle) 95%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; padding: 8rem 2.5rem 6rem;
+      display: flex; flex-direction: column; align-items: center; max-width: 800px;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem;
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 0.6s var(--ease-out) 0.1s forwards;
+    }
+    .hero-eyebrow-line { width: 2.5rem; height: 2px; background: var(--accent); }
+    .hero-eyebrow span {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2);
+    }
+    .hero-headline {
+      font-family: var(--font-display); font-weight: 900; font-style: italic;
+      font-size: clamp(3rem, 12vw, 6.5rem);
+      line-height: 0.95; letter-spacing: -0.04em; color: var(--text-1);
+      opacity: 0; transform: translateY(24px) skewX(-4deg);
+      animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
+      text-transform: uppercase;
+    }
+    .hero-headline em { font-style: italic; color: var(--accent-score); background: var(--text-1); padding: 0 0.2em; display: inline-block; transform: translateY(-4px); }
+    
+    .hero-sub {
+      margin-top: 2rem; max-width: 48ch; font-size: 1.125rem; color: var(--text-2); line-height: 1.6;
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 0.8s var(--ease-out) 0.35s forwards;
+      font-weight: 500;
+    }
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 3rem; flex-wrap: wrap;
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 0.8s var(--ease-out) 0.5s forwards;
+    }
+
+    /* Bouncing Ball Animation */
+    .bouncing-ball {
+      position: absolute; width: 32px; height: 32px;
+      background: var(--accent-score); border-radius: 50%;
+      box-shadow: inset -4px -4px 8px rgba(0,0,0,0.2), 0 12px 24px rgba(204,255,0,0.6);
+      z-index: 10;
+      bottom: 20%; left: 0;
+      opacity: 0;
+      animation: ballReveal 0.3s forwards 0.8s, bounceArc 3s cubic-bezier(.36,0,.64,1) infinite 0.8s;
+    }
+    @keyframes fadeImg { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+    @keyframes ballReveal { to { opacity: 1; } }
+    @keyframes bounceArc {
+      0% { transform: translate(0, 0) scaleY(1); }
+      15% { transform: translate(15vw, -6vh) scaleY(1.05); }
+      30% { transform: translate(30vw, 8vh) scaleY(0.9); }
+      35% { transform: translate(32vw, 8vh) scaleY(0.85); box-shadow: inset -4px -4px 8px rgba(0,0,0,0.2), 0 2px 4px rgba(204,255,0,0.3); }
+      40% { transform: translate(34vw, 8vh) scaleY(0.95); }
+      55% { transform: translate(55vw, -4vh) scaleY(1.05); }
+      70% { transform: translate(75vw, 12vh) scaleY(0.9); }
+      100% { transform: translate(110vw, 20vh); opacity: 0; }
+    }
+
+    /* ─── Marquee ─────────────────────────────────────────────── */
+    .marquee-strip {
+      background: var(--text-1); padding: 1rem 0;
+      overflow: hidden; display: flex; color: var(--accent-score);
+      border-top: 4px solid var(--accent);
+      border-bottom: 4px solid var(--accent);
+      transform: skewY(-2deg); transform-origin: left top;
+      margin-top: -2rem; position: relative; z-index: 3;
+    }
+    .marquee-track {
+      display: flex; white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      display: flex; align-items: center; gap: 2rem; padding: 0 2rem;
+      font-family: var(--font-display); font-weight: 900; font-style: italic;
+      font-size: 1.25rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .marquee-dot {
+      width: 8px; height: 8px; background: var(--accent); transform: rotate(45deg);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── Shared Section Helpers ─────────────────────────────── */
+    .section-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .section-eyebrow-line { width: 1.5rem; height: 2px; background: var(--accent); }
+    .section-eyebrow span {
+      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+    }
+    .section-title {
+      font-family: var(--font-display); font-weight: 900; font-style: italic;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.05; letter-spacing: -0.035em; color: var(--text-1);
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* ─── Courts ─────────────────────────────────────────────── */
+    #courts { padding: 8rem 4.5rem; background: var(--bg); }
+    .courts-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem;
+    }
+    .court-card {
+      position: relative; overflow: hidden; border-radius: 1rem;
+      background: var(--surface-raised); border: 1px solid var(--border-strong);
+      padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 380px; transition: transform 0.3s var(--ease-spring), border-color 0.3s;
+    }
+    .court-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .court-bg {
+      position: absolute; right: -10%; bottom: -20%; width: 60%; height: 80%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='160' fill='none' stroke='%231a6fff' stroke-width='4' opacity='0.1'/%3E%3C/svg%3E") no-repeat bottom right;
+      background-size: contain; pointer-events: none;
+    }
+    .court-tag {
+      align-self: flex-start; background: var(--accent-dim); color: var(--accent);
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.5rem 1rem; border-radius: 2rem; margin-bottom: 2rem;
+    }
+    .court-card-title {
+      font-family: var(--font-display); font-weight: 900; font-size: 2.5rem;
+      letter-spacing: -0.02em; color: var(--text-1); line-height: 1.1; margin-bottom: 0.5rem;
+    }
+    .court-card-sub { font-size: 1rem; color: var(--text-2); max-width: 32ch; }
+
+    /* ─── Booking Area (PKR rates) ───────────────────────────── */
+    #booking {
+      padding: 8rem 4.5rem; background: var(--bg-subtle);
+      clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+      margin-top: -4vw;
+    }
+    .booking-container {
+      display: grid; grid-template-columns: 45fr 55fr; gap: 5rem; align-items: center; margin-top: 4rem;
+    }
+    .rates-box {
+      background: var(--surface); border: 2px solid var(--border-strong);
+      border-radius: 1.5rem; padding: 3rem; box-shadow: 0 16px 32px rgba(6,8,16,0.05);
+    }
+    .rate-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 1.5rem 0; border-bottom: 2px solid var(--border);
+    }
+    .rate-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .rate-row:first-child { padding-top: 0; }
+    .rate-name { font-weight: 700; font-size: 1.125rem; color: var(--text-1); }
+    .rate-time { display: block; font-size: 0.875rem; color: var(--text-3); font-weight: 500; margin-top: 0.25rem; }
+    .rate-price { font-family: var(--font-display); font-weight: 900; font-size: 2rem; color: var(--accent); }
+    .rate-price span { font-size: 1rem; font-weight: 700; color: var(--text-2); margin-right: 0.25rem; }
+
+    .booking-form {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1.5rem; padding: 3rem; box-shadow: 0 16px 32px rgba(6,8,16,0.05);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    .input-grp { display: flex; flex-direction: column; gap: 0.5rem; }
+    .input-grp label { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); }
+    .input-grp input, .input-grp select {
+      padding: 1rem 1.25rem; background: var(--bg-subtle); border: 2px solid var(--border-strong);
+      border-radius: 0.5rem; font-family: var(--font-body); font-size: 1rem; color: var(--text-1);
+      transition: border-color 0.2s;
+    }
+    .input-grp input:focus, .input-grp select:focus { outline: none; border-color: var(--accent); }
+    .form-btn { width: 100%; justify-content: center; padding: 1.25rem; font-size: 1.125rem; }
+
+    /* ─── Pro Shop ───────────────────────────────────────────── */
+    #shop { padding: 8rem 4.5rem; background: var(--bg); }
+    .shop-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    
+    .product-card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 1rem;
+      padding: 2rem; text-align: center; transition: transform 0.3s var(--ease-spring), border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .product-card:hover { transform: translateY(-8px); border-color: var(--accent); }
+    .product-img-wrap {
+      width: 100%; height: 260px; margin-bottom: 2rem;
+      display: flex; align-items: center; justify-content: center;
+      mix-blend-mode: multiply; /* Helps blend white background images */
+    }
+    .product-img-wrap img {
+      max-height: 100%; object-fit: contain; transition: transform 0.4s var(--ease-out);
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.1) rotate(-5deg); }
+    
+    .product-cat { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); margin-bottom: 0.5rem; }
+    .product-title { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--text-1); line-height: 1.2; margin-bottom: 0.5rem; }
+    .product-price { font-weight: 700; font-size: 1.25rem; color: var(--accent); margin-bottom: 1.5rem; }
+    .product-btn { width: 100%; justify-content: center; }
+
+    /* ─── Footer ─────────────────────────────────────────────── */
+    footer { padding: 5rem 4.5rem 3rem; background: var(--text-1); color: #ffffff; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand {
+      font-family: var(--font-display); font-weight: 900; font-size: 2rem; font-style: italic; letter-spacing: -0.04em; margin-bottom: 1rem;
+    }
+    .footer-brand span { color: var(--accent-score); }
+    .footer-desc { font-size: 1rem; color: #a1a1aa; max-width: 32ch; line-height: 1.6; }
+    .footer-col-title { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ffffff; margin-bottom: 1.5rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .footer-links a { font-size: 0.875rem; color: #a1a1aa; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent-score); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; color: #71717a; font-size: 0.875rem; }
+
+    /* ─── Animations ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px) skewX(-4deg); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) rotate(2deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    /* ─── Touch Optimizations for Mobile ────────────────────────── */
+    @media (max-width: 768px) {
+      .btn-primary, .btn-secondary, .form-btn { min-height: 52px; justify-content: center; }
+      .input-grp input, .input-grp select { min-height: 52px; font-size: 16px; /* Prevents iOS zoom */ }
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-content { padding: 8rem 2rem 4rem; }
+      .booking-container { grid-template-columns: 1fr; gap: 3rem; }
+      .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      #courts, #booking, #shop, footer { padding-left: 2rem; padding-right: 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    
+    @media (max-width: 640px) {
+      /* Tighter spacing for mobile screens */
+      #courts, #booking, #shop { padding: 4rem 1.25rem; }
+      footer { padding: 4rem 1.25rem 2rem; }
+      
+      .courts-grid, .form-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      
+      /* Pro Shop Horizontal Scroll on Mobile */
+      .shop-grid {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        padding-bottom: 2rem; -webkit-overflow-scrolling: touch;
+        margin: 0 -1.25rem; padding: 0 1.25rem 2rem 1.25rem; gap: 1rem;
+      }
+      .shop-grid > * { flex: 0 0 85%; scroll-snap-align: center; }
+      
+      /* Typography scale downs */
+      .section-title { font-size: 2.5rem; }
+      .court-card { padding: 2rem 1.5rem; min-height: 320px; }
+      .court-card-title { font-size: 2rem; }
+      .rates-box, .booking-form { padding: 2rem 1.5rem; border-radius: 1rem; }
+      .marquee-item { font-size: 1rem; padding: 0 1.5rem; }
+
+      nav { padding: 0 1.25rem; }
+      .mobile-menu-btn { display: block; margin-left: 0.5rem; color: var(--text-1); }
+      .nav-links {
+        display: flex; flex-direction: column; position: absolute;
+        top: 72px; left: 0; right: 0; background: rgba(255,255,255,0.98);
+        border-bottom: 1px solid var(--border); padding: 2rem;
+        gap: 1.5rem; transform: translateY(-150%); opacity: 0;
+        transition: transform 0.4s var(--ease-spring), opacity 0.4s;
+        z-index: -1; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .nav-links.open { transform: translateY(0); opacity: 1; z-index: 99; }
+      .nav-cta .btn-primary { padding: 0.5rem 1rem; font-size: 0.75rem; }
+      
+      .footer-top { grid-template-columns: 1fr; gap: 3rem; padding-bottom: 3rem; }
+      
+      /* Fix hero content padding to avoid overlapping nav */
+      .hero-content { padding: 7rem 1.25rem 3rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ─── Navigation ──────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">PADEL<span>PK</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#courts" onclick="closeMenu()">Courts</a></li>
+    <li><a href="#booking" onclick="closeMenu()">Bookings</a></li>
+    <li><a href="#shop" onclick="closeMenu()">Pro Shop</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#booking" class="btn-primary">Reserve Spot</a>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── Hero ────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="images/new_hero.avif" alt="A black padel racket and yellow balls on a blue padel court">
+    <div class="hero-gradient-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Startup Courts · Pakistan</span>
+      <div class="hero-eyebrow-line"></div>
+    </div>
+    <h1 class="hero-headline">
+      YOUR GAME.<br>
+      <em>YOUR COURT.</em>
+    </h1>
+    <p class="hero-sub">
+      Pakistan's premier startup padel club. No elitist hurdles. Just high-energy rallies, top-tier gear, and a straightforward way to book and play.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book a Court</a>
+      <a href="#shop" class="btn-secondary">Buy Gear</a>
+    </div>
+  </div>
+  <div class="bouncing-ball"></div>
+</section>
+
+<!-- ─── Marquee ──────────────────────────────────────────────── -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>Grab a Racket</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Hit the Court</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Padel Pakistan</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Book Instantly</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>No Memberships Needed</span><div class="marquee-dot"></div></div>
+    
+    <div class="marquee-item"><span>Grab a Racket</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Hit the Court</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Padel Pakistan</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Book Instantly</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>No Memberships Needed</span><div class="marquee-dot"></div></div>
+  </div>
+</div>
+
+<!-- ─── Courts ─────────────────────────────────────────────── -->
+<section id="courts">
+  <div class="reveal">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>The Facilities</span>
+    </div>
+    <h2 class="section-title">Built for Action.</h2>
+  </div>
+  
+  <div class="courts-grid reveal reveal-delay-1">
+    <div class="court-card">
+      <div class="court-bg"></div>
+      <div class="court-tag">4 Courts</div>
+      <div>
+        <h3 class="court-card-title">Indoor Panoramic</h3>
+        <p class="court-card-sub">Climate-controlled indoor courts with glass walls. Play regardless of the weather outside.</p>
+      </div>
+    </div>
+    <div class="court-card">
+      <div class="court-bg"></div>
+      <div class="court-tag">2 Courts</div>
+      <div>
+        <h3 class="court-card-title">Outdoor Open-Air</h3>
+        <p class="court-card-sub">High-grip outdoor surfaces built for evening games under the stadium floodlights.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Booking Area ─────────────────────────────────────────── -->
+<section id="booking">
+  <div class="reveal">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Reservations</span>
+    </div>
+    <h2 class="section-title">Secure your slot.</h2>
+  </div>
+
+  <div class="booking-container reveal reveal-delay-1">
+    <div class="rates-box">
+      <h3 style="font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin-bottom: 2rem;">Hourly Rates</h3>
+      
+      <div class="rate-row">
+        <div>
+          <div class="rate-name">Off-Peak Hours</div>
+          <span class="rate-time">Mon-Fri (06:00 AM – 04:00 PM)</span>
+        </div>
+        <div class="rate-price"><span>PKR</span>3,500</div>
+      </div>
+      
+      <div class="rate-row">
+        <div>
+          <div class="rate-name">Peak Hours</div>
+          <span class="rate-time">Mon-Fri (04:00 PM – Midnight)<br>Sat-Sun (All Day)</span>
+        </div>
+        <div class="rate-price"><span>PKR</span>5,000</div>
+      </div>
+      
+      <div class="rate-row">
+        <div>
+          <div class="rate-name">Racket Rental</div>
+          <span class="rate-time">Per session (Includes 3 balls)</span>
+        </div>
+        <div class="rate-price"><span>PKR</span>800</div>
+      </div>
+    </div>
+
+    <div class="booking-form">
+      <h3 style="font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin-bottom: 2rem;">Book a Session</h3>
+      <form onsubmit="event.preventDefault(); alert('Booking system integrated soon!');">
+        <div class="form-grid">
+          <div class="input-grp">
+            <label>Date</label>
+            <input type="date" required>
+          </div>
+          <div class="input-grp">
+            <label>Time Slot</label>
+            <select required>
+              <option value="">Select Time...</option>
+              <option>06:00 AM - 07:30 AM</option>
+              <option>04:00 PM - 05:30 PM (Peak)</option>
+              <option>06:00 PM - 07:30 PM (Peak)</option>
+              <option>08:00 PM - 09:30 PM (Peak)</option>
+            </select>
+          </div>
+          <div class="input-grp">
+            <label>Court Type</label>
+            <select required>
+              <option>Indoor</option>
+              <option>Outdoor</option>
+            </select>
+          </div>
+          <div class="input-grp">
+            <label>Need Rentals?</label>
+            <select>
+              <option>No, bringing our own.</option>
+              <option>Yes, 2 Rackets</option>
+              <option>Yes, 4 Rackets</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary form-btn">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Pro Shop ─────────────────────────────────────────────── -->
+<section id="shop">
+  <div class="shop-header">
+    <div class="reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span>Pro Shop</span>
+      </div>
+      <h2 class="section-title">Upgrade your<br>Arsenal.</h2>
+    </div>
+    <a href="#" class="btn-secondary reveal">View All Gear</a>
+  </div>
+
+  <div class="shop-grid reveal reveal-delay-1">
+    <!-- Racket 1 -->
+    <div class="product-card">
+      <div class="product-img-wrap"><img src="images/racket.png" alt="Pro Carbon Padel Racket" loading="lazy"></div>
+      <div class="product-cat">Rackets</div>
+      <h3 class="product-title">Carbon Strike Pro</h3>
+      <div class="product-price">PKR 35,000</div>
+      <button class="btn-primary product-btn">Add to Cart</button>
+    </div>
+    <!-- Balls -->
+    <div class="product-card">
+      <div class="product-img-wrap"><img src="images/balls.png" alt="Pressurized Padel Balls Tube" loading="lazy"></div>
+      <div class="product-cat">Accessories</div>
+      <h3 class="product-title">Match Speed Balls (x3)</h3>
+      <div class="product-price">PKR 2,400</div>
+      <button class="btn-primary product-btn">Add to Cart</button>
+    </div>
+    <!-- Generic Grip (Placeholder) -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <!-- Using a generic colored placeholder for the 3rd item to fill grid -->
+        <svg viewBox="0 0 100 200" width="100" height="200" fill="none">
+          <rect x="20" y="20" width="60" height="160" rx="30" fill="#1a6fff" opacity="0.1"/>
+          <rect x="30" y="40" width="40" height="120" rx="20" fill="#1a6fff"/>
+          <path d="M30 60 L70 90 M30 80 L70 110 M30 100 L70 130" stroke="#ffffff" stroke-width="4"/>
+        </svg>
+      </div>
+      <div class="product-cat">Accessories</div>
+      <h3 class="product-title">Overgrip 3-Pack</h3>
+      <div class="product-price">PKR 1,200</div>
+      <button class="btn-primary product-btn">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ───────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">PADEL<span>PK</span></div>
+      <p class="footer-desc">Pakistan's most accessible startup padel courts. High energy, easy booking, serious fun.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Play</div>
+      <ul class="footer-links">
+        <li><a href="#courts">Our Courts</a></li>
+        <li><a href="#booking">Book an Hour</a></li>
+        <li><a href="#">Rules & Guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#shop">Padel Rackets</a></li>
+        <li><a href="#shop">Balls & Grips</a></li>
+        <li><a href="#">Bags</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">Gulberg III, Lahore, Pakistan</a></li>
+        <li><a href="#">Mon–Sun: 06:00 AM – Midnight</a></li>
+        <li><a href="mailto:play@padelpk.com">play@padelpk.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Padel PK. All rights reserved.</span>
+    <div style="display:flex; gap: 1.5rem;">
+      <a href="#" style="color:#a1a1aa;">Privacy</a>
+      <a href="#" style="color:#a1a1aa;">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 24), { passive: true });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navLinks = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  function closeMenu() { navLinks.classList.remove('open'); }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
